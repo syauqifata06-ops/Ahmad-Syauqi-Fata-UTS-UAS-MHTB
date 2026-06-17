@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekspansi Arsitektur: Rantai Nilai Karbon & Multi-Usaha | UAS — Edisi Komprehensif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep-teal:#1a3c34; --forest-night:#0f2e26; --ocean:#2c5f7c; --ocean-deep:#1a3a4d;
+    --terracotta:#c67b5c; --sand:#d4a373; --stone:#8c8c8c; --warm-cream:#faf6f0;
+    --cream-dark:#f0ebe3; --charcoal:#2d3436; --ash:#636e72; --sunset:#e17055;
+    --river:#74b9ff; --earth:#6d4c41; --gold:#fdcb6e; --line:rgba(26,60,52,0.12);
+    --mono:'JetBrains Mono',monospace; --display:'Playfair Display',serif; --body:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;} html{scroll-behavior:smooth;}
+  body{font-family:var(--body);background:var(--warm-cream);color:var(--charcoal);line-height:1.75;
+    background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232c5f7c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+  .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(250,246,240,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 40px;display:flex;justify-content:space-between;align-items:center;height:70px;font-family:var(--body);font-size:0.85rem;transition:all 0.3s ease;}
+  .navbar.scrolled{box-shadow:0 4px 20px rgba(0,0,0,0.08);}
+  .navbar .brand{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--deep-teal);font-size:0.95rem;letter-spacing:0.02em;}
+  .navbar .brand-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--ocean),var(--deep-teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--mono);font-size:0.75rem;}
+  .navbar nav{display:flex;gap:8px;}
+  .navbar nav a{color:var(--ash);text-decoration:none;padding:8px 16px;border-radius:6px;transition:all 0.3s;font-weight:500;font-size:0.82rem;}
+  .navbar nav a:hover{color:var(--deep-teal);background:rgba(26,60,52,0.06);}
+  .navbar nav a.active{color:var(--deep-teal);background:rgba(26,60,52,0.08);font-weight:600;}
+  .hero-uas{position:relative;min-height:90vh;display:flex;align-items:center;padding:140px 40px 100px;max-width:1400px;margin:0 auto;overflow:hidden;}
+  .hero-uas-bg{position:absolute;top:0;right:0;width:60%;height:100%;background:linear-gradient(160deg,rgba(44,95,124,0.1) 0%,rgba(198,123,92,0.08) 50%,rgba(26,60,52,0.05) 100%);border-radius:0 0 0 140px;z-index:0;pointer-events:none;}
+  .hero-uas-content{position:relative;z-index:1;max-width:850px;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:24px;background:rgba(198,123,92,0.1);padding:8px 16px;border-radius:20px;}
+  .hero-eyebrow::before{content:'';display:block;width:30px;height:2px;background:var(--terracotta);}
+  h1.title{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,5.5vw,5rem);line-height:1.1;color:var(--forest-night);margin-bottom:28px;letter-spacing:-0.02em;}
+  h1.title .accent{color:var(--ocean);font-style:italic;}
+  .hero-desc{font-size:1.15rem;color:var(--ash);max-width:680px;margin-bottom:40px;line-height:1.8;}
+  .hero-desc strong{color:var(--deep-teal);font-weight:600;}
+  .hero-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:32px;border-top:1px solid var(--line);}
+  .hero-meta div span{display:block;font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--stone);margin-bottom:6px;}
+  .hero-meta div{font-size:0.9rem;color:var(--deep-teal);font-weight:500;}
+  .prev-link-modern{display:inline-flex;align-items:center;gap:10px;margin-bottom:36px;color:var(--ocean);text-decoration:none;font-weight:600;font-size:0.9rem;padding:10px 20px;border:1px solid var(--ocean);border-radius:10px;transition:all 0.3s;}
+  .prev-link-modern:hover{background:var(--ocean);color:white;}
+  .recap-modern{background:linear-gradient(135deg,var(--forest-night),var(--deep-teal));color:var(--warm-cream);padding:28px 40px;border-radius:16px;max-width:1200px;margin:0 auto 60px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:0 10px 40px rgba(26,60,52,0.15);}
+  .recap-modern .label{font-family:var(--mono);font-size:0.8rem;color:var(--sand);letter-spacing:0.1em;}
+  .recap-chips{display:flex;gap:10px;flex-wrap:wrap;}
+  .recap-chip{border:1px solid var(--sand);color:var(--sand);padding:6px 14px;border-radius:20px;font-size:0.75rem;letter-spacing:0.06em;font-family:var(--mono);}
+  section{max-width:1200px;margin:0 auto;padding:100px 40px;position:relative;}
+  .section-header{margin-bottom:60px;max-width:800px;}
+  .section-tag{font-family:var(--mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracotta);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .section-tag::before{content:'';display:block;width:24px;height:2px;background:var(--terracotta);}
+  .section-header h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--forest-night);line-height:1.2;margin-bottom:18px;}
+  .section-header p{color:var(--ash);font-size:1.05rem;line-height:1.8;}
+  .new-badge{display:inline-block;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;background:var(--ocean);color:white;padding:6px 14px;border-radius:6px;margin-bottom:16px;font-weight:600;}
+  .context-band{background:linear-gradient(135deg,var(--ocean-deep),var(--deep-teal));color:white;padding:60px 40px;border-radius:20px;margin-bottom:60px;position:relative;overflow:hidden;}
+  .context-band::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 60%);border-radius:50%;}
+  .context-band h3{font-family:var(--display);font-size:1.8rem;margin-bottom:20px;position:relative;}
+  .context-band p{color:rgba(255,255,255,0.85);font-size:1.05rem;max-width:800px;line-height:1.8;position:relative;}
+  .context-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;position:relative;}
+  .context-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:28px;}
+  .context-card h4{font-family:var(--display);font-size:1.15rem;margin-bottom:10px;color:var(--gold);}
+  .context-card p{font-size:0.9rem;color:rgba(255,255,255,0.75);line-height:1.7;}
+  .chain-modern{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch;}
+  @media(max-width:900px){.chain-modern{grid-template-columns:1fr;}}
+  .chain-step-modern{background:white;border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:16px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,0.03);transition:all 0.3s;}
+  .chain-step-modern:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.08);z-index:2;}
+  .chain-step-modern:not(:last-child){border-right:none;}
+  @media(max-width:900px){.chain-step-modern:not(:last-child){border-right:1px solid var(--line);border-bottom:none;}}
+  .chain-step-modern.safeguard{background:linear-gradient(135deg,var(--deep-teal),var(--ocean-deep));color:white;border-color:var(--deep-teal);}
+  .chain-step-modern.safeguard h3{color:white;}.chain-step-modern.safeguard p{color:rgba(255,255,255,0.8);}
+  .chain-step-modern.safeguard .step-icon{border-color:var(--gold);color:var(--gold);}
+  .step-icon{width:52px;height:52px;border:2px solid var(--ocean);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:0.85rem;color:var(--ocean);font-weight:600;}
+  .chain-step-modern h3{font-family:var(--display);font-size:1.15rem;color:var(--forest-night);}
+  .chain-step-modern p{font-size:0.92rem;color:var(--ash);line-height:1.7;}
+  .chain-quote-modern{margin-top:40px;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.6vw,1.8rem);color:var(--forest-night);max-width:820px;margin-inline:auto;border-top:2px solid var(--line);padding-top:40px;font-style:italic;}
+  .chain-quote-modern span{color:var(--terracotta);}
+  .layers-modern{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  @media(max-width:900px){.layers-modern{grid-template-columns:1fr;}}
+  .stack-modern{display:flex;flex-direction:column;gap:8px;}
+  .stack-layer-modern{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+  .stack-layer-modern:hover{border-color:var(--ocean);transform:translateX(8px);box-shadow:0 8px 24px rgba(0,0,0,0.06);}
+  .stack-layer-modern span.l-name{font-family:var(--display);font-size:1.05rem;color:var(--forest-night);font-weight:600;}
+  .stack-layer-modern span.l-tag{font-family:var(--mono);font-size:0.75rem;color:var(--terracotta);background:rgba(198,123,92,0.1);padding:4px 12px;border-radius:20px;}
+  .usaha-list-modern{display:grid;gap:20px;}
+  .usaha-item-modern{background:white;border-left:4px solid var(--ocean);border-radius:0 12px 12px 0;padding:24px 28px;box-shadow:0 2px 12px rgba(0,0,0,0.03);transition:all 0.3s;}
+  .usaha-item-modern:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,0.08);}
+  .usaha-item-modern.green{border-color:#00b894;}.usaha-item-modern.brass{border-color:var(--sand);}.usaha-item-modern.danger{border-color:var(--sunset);}
+  .usaha-item-modern h4{font-family:var(--display);color:var(--forest-night);font-size:1.1rem;margin-bottom:8px;}
+  .usaha-item-modern p{font-size:0.92rem;color:var(--ash);line-height:1.7;}
+  .kpi-grid-modern{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:900px){.kpi-grid-modern{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.kpi-grid-modern{grid-template-columns:1fr;}}
+  .kpi-card-modern{background:white;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,0.03);transition:all 0.3s;}
+  .kpi-card-modern:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.08);}
+  .kpi-card-modern .kpi-val{font-family:var(--display);font-weight:700;font-size:2.4rem;color:var(--forest-night);}
+  .kpi-card-modern .kpi-val span{font-size:1.1rem;color:var(--terracotta);font-weight:500;}
+  .kpi-card-modern .kpi-label{font-family:var(--mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--stone);margin-top:10px;line-height:1.5;}
+  .kpi-bar-modern{height:8px;border-radius:4px;background:var(--cream-dark);margin-top:18px;overflow:hidden;}
+  .kpi-bar-modern i{display:block;height:100%;border-radius:4px;}
+  .risk-table-modern{width:100%;border-collapse:separate;border-spacing:0;font-size:0.95rem;}
+  .risk-table-modern th,.risk-table-modern td{border:1px solid var(--line);padding:18px 20px;text-align:left;vertical-align:top;}
+  .risk-table-modern th{background:linear-gradient(135deg,var(--deep-teal),var(--ocean-deep));color:white;font-family:var(--display);font-weight:600;font-size:0.95rem;}
+  .risk-table-modern th:first-child{border-radius:12px 0 0 0;}.risk-table-modern th:last-child{border-radius:0 12px 0 0;}
+  .risk-table-modern tr:last-child td:first-child{border-radius:0 0 0 12px;}.risk-table-modern tr:last-child td:last-child{border-radius:0 0 12px 0;}
+  .risk-table-modern td.risk-level{font-family:var(--mono);font-size:0.78rem;font-weight:700;text-transform:uppercase;}
+  .risk-level.high{color:var(--sunset);}.risk-level.med{color:var(--terracotta);}.risk-level.low{color:#00b894;}
+  .risk-table-modern tr:nth-child(even) td{background:var(--warm-cream);}
+  .table-wrap{overflow-x:auto;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.04);}
+  .case-uas{background:white;border:1px solid var(--line);border-radius:24px;padding:48px;box-shadow:0 4px 32px rgba(0,0,0,0.04);margin-top:60px;}
+  .case-uas-header{display:flex;gap:20px;align-items:flex-start;margin-bottom:32px;}
+  .case-badge-uas{background:linear-gradient(135deg,var(--ocean),var(--river));color:white;font-family:var(--mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;padding:10px 18px;border-radius:10px;font-weight:600;}
+  .case-uas h3{font-family:var(--display);font-size:1.6rem;color:var(--forest-night);margin-bottom:8px;}
+  .case-uas .subtitle{color:var(--stone);font-size:0.95rem;}
+  .case-grid-uas{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  @media(max-width:760px){.case-grid-uas{grid-template-columns:1fr;}}
+  .case-problem-uas{background:linear-gradient(135deg,rgba(225,112,85,0.08),rgba(225,112,85,0.02));border-radius:16px;padding:28px;border-left:4px solid var(--sunset);}
+  .case-solution-uas{background:linear-gradient(135deg,rgba(0,184,148,0.08),rgba(0,184,148,0.02));border-radius:16px;padding:28px;border-left:4px solid #00b894;}
+  .case-problem-uas h4,.case-solution-uas h4{font-family:var(--display);font-size:1.15rem;margin-bottom:12px;}
+  .case-problem-uas h4{color:var(--sunset);}.case-solution-uas h4{color:#00b894;}
+  .case-problem-uas ul,.case-solution-uas ul{list-style:none;}
+  .case-problem-uas li,.case-solution-uas li{padding:8px 0;padding-left:24px;position:relative;color:var(--ash);font-size:0.95rem;}
+  .case-problem-uas li::before{content:'⚠';position:absolute;left:0;color:var(--sunset);}
+  .case-solution-uas li::before{content:'✓';position:absolute;left:0;color:#00b894;font-weight:700;}
+  .refs-modern{display:grid;gap:20px;}
+  .ref-card{background:white;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,0.03);transition:all 0.3s;}
+  .ref-card:hover{border-color:var(--ocean);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.06);}
+  .ref-card h4{font-family:var(--display);color:var(--forest-night);font-size:1.1rem;margin-bottom:8px;}
+  .ref-card p{color:var(--ash);font-size:0.92rem;line-height:1.7;margin-bottom:12px;}
+  .ref-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:0.78rem;color:var(--ocean);text-decoration:none;padding:8px 14px;border:1px solid var(--ocean);border-radius:8px;transition:all 0.3s;}
+  .ref-link:hover{background:var(--ocean);color:white;}
+  .synthesis-modern{background:linear-gradient(135deg,var(--forest-night),var(--ocean-deep));color:white;text-align:center;border-radius:24px;padding:100px 40px;position:relative;overflow:hidden;}
+  .synthesis-modern::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM60 91c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM35 41c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 60c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");}
+  .synthesis-content{position:relative;z-index:1;}
+  .synthesis-content h2{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);margin-bottom:24px;}
+  .synthesis-content>p{color:rgba(255,255,255,0.8);font-size:1.1rem;max-width:700px;margin:0 auto 48px;line-height:1.8;}
+  .axiom-modern{display:grid;gap:20px;max-width:800px;margin:0 auto 48px;}
+  .axiom-modern div{font-family:var(--display);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:600;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:16px;color:white;}
+  .axiom-modern div span{color:var(--sand);font-style:italic;}
+  .axiom-modern div:last-child{border-bottom:none;}
+  .uas-pills{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:0.85rem;}
+  .uas-pills .pill{border:1px solid var(--river);color:#bcd6ea;padding:10px 20px;border-radius:20px;}
+  footer{max-width:1200px;margin:0 auto;padding:60px 40px 80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+  footer .id-block strong{display:block;color:var(--forest-night);font-size:1rem;margin-bottom:6px;font-family:var(--display);}
+  footer .id-block{color:var(--stone);font-size:0.85rem;font-family:var(--body);}
+  .next-link-modern{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--deep-teal),var(--ocean));color:white;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:12px;transition:all 0.3s;box-shadow:0 4px 16px rgba(26,60,52,0.2);}
+  .next-link-modern:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,60,52,0.3);}
+  .reveal{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1);}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+  ::selection{background:var(--ocean);color:white;}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="brand">
+    <div class="brand-icon">UAS</div>
+    <span>Ekspansi Arsitektur — Manajemen Hutan Tropika Basah</span>
+  </div>
+  <nav>
+    <a href="#konteks" class="active">Konteks</a>
+    <a href="#rantai-karbon">Karbon</a>
+    <a href="#multiusaha">Multi-Usaha</a>
+    <a href="#kpi">Indikator</a>
+    <a href="#risiko">Risiko</a>
+    <a href="#kasus">Kasus</a>
+    <a href="#sintesis">Sintesis</a>
+  </nav>
+</nav>
+
+<header class="hero-uas">
+  <div class="hero-uas-bg"></div>
+  <div class="hero-uas-content">
+    <div class="hero-eyebrow">Pengembangan Arsitektur Lanjutan</div>
+    <h1 class="title">Ekspansi Arsitektur: <span class="accent">Rantai Nilai Karbon & Multi-Usaha Kehutanan</span></h1>
+    <p class="hero-desc">
+      Bangunan lima pilar pada UTS adalah fondasi kepatuhan. Pada tahap ini, fondasi tersebut diperluas menjadi <strong>mesin nilai ekonomi berlapis</strong> — mengintegrasikan rantai nilai aset karbon, multi-usaha kehutanan, indikator kinerja terukur, dan matriks risiko kepatuhan sebagai parameter tambahan.
+    </p>
+    <div class="hero-meta">
+      <div><span>Penyusun</span>Ahmad Syauqi Fata</div>
+      <div><span>NIM</span>2510611110042</div>
+      <div><span>Kelas</span>B1</div>
+      <div><span>Mata Kuliah</span>Manajemen Hutan Tropika Basah</div>
+      <div><span>Status</span>UAS — Pengembangan dari Arsitektur Dasar</div>
+    </div>
+  </div>
+</header>
+
+<div class="recap-modern">
+  <span class="label">Basis (dari UTS):</span>
+  <div class="recap-chips">
+    <span class="recap-chip">RPJP / RPH</span>
+    <span class="recap-chip">5 Pilar Ekosistem</span>
+    <span class="recap-chip">DNA Operasional Pohon</span>
+    <span class="recap-chip">RIL & Kepatuhan Spasial</span>
+    <span class="recap-chip">PADIATAPA</span>
+    <span class="recap-chip">Mata di Langit</span>
+  </div>
+</div>
+
+<!-- ================= KONTEKS / PENJELASAN UMUM ================= -->
+<section id="konteks">
+  <div class="section-header reveal">
+    <div class="section-tag">Konteks Global & Nasional</div>
+    <h2>Mengapa Rantai Nilai Karbon dan Multi-Usaha Menjadi Imperatif?</h2>
+    <p>Indonesia berkomitmen mengurangi emisi GRK sebesar 31,89% dengan usaha sendiri (atau 43,20% dengan dukungan internasional) pada 2030 melalui NDC yang diperbarui. Sektor kehutanan dan lahan gambut menyumbang hampir 50% target reduksi tersebut — menjadikan pengelolaan hutan bukan lagi sekadar urusan kayu, melainkan <strong>urusan iklim global</strong>.</p>
+  </div>
+
+  <div class="context-band reveal">
+    <h3>🌍 Penjelasan Umum: Arsitektur Nilai Berlapis</h3>
+    <p>Ekspansi arsitektur manajerial-kepatuhan dari UTS ke UAS didorong oleh tiga gelombang perubahan: (1) <em>Regulasi Iklim</em> — Paris Agreement dan mekanisme REDD+ yang mengubah hutan menjadi aset karbon yang dapat diperdagangkan; (2) <em>Regulasi Perdagangan</em> — EUDR Uni Eropa yang menuntut proof of legal origin dan deforestation-free; serta (3) <em>Revolusi Ekonomi</em> — paradigma multi-usaha yang memungkinkan satu hektar hutan menghasilkan nilai dari karbon, kayu, hasil non-kayu, jasa lingkungan, dan kemitraan masyarakat secara simultan.</p>
+    <div class="context-grid">
+      <div class="context-card">
+        <h4>🌱 REDD+ & Pasar Karbon</h4>
+        <p>Indonesia memiliki potensi pasar karbon alami terbesar di dunia. Hutan tropika basah berfungsi sebagai sinkron karbon aktif yang nilainya kini dapat dikalkulasi, diverifikasi, dan diperdagangkan secara internasional.</p>
+      </div>
+      <div class="context-card">
+        <h4>⚖️ EUDR & SVLK</h4>
+        <p>Regulasi Uni Eropa No. 995/2010 (diperketat 2023) menuntut bukti deforestation-free. SVLK Indonesia menjadi prasyarat mutlak untuk membuktikan legalitas dan keberlanjutan produk hutan.</p>
+      </div>
+      <div class="context-card">
+        <h4>🏛️ KPH sebagai Unit Adopsi</h4>
+        <p>Kesatuan Pengelolaan Hutan (KPH) berkembang dari 80 unit (2015) menjadi 347 unit (2024), dengan 20 KPHP menerapkan prinsip pengelolaan hutan lestari di area seluas 11,3 juta hektar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header reveal" style="margin-top: 60px;">
+    <p style="font-size: 1.05rem; color: var(--ash); line-height: 1.8;">
+      <strong>Secara teoritis,</strong> rantai nilai karbon (<em>carbon value chain</em>) mengikuti logika akuntabilitas yang sama dengan rantai pasok kayu legal — hanya saja komoditasnya adalah "hutanan" (absence of emission) rather than "kayuan" (presence of timber). Multi-usaha kehutanan (<em>multiple forest use</em>) kemudian menambahkan lapisan ekonomi dengan memanfaatkan potensi paralel: karbon sebagai aset tak tebang, kayu sebagai aset rotasi, hasil hutan bukan kayu (HHBK) sebagai pendapatan berkala, jasa lingkungan sebagai nilai non-ekstraktif, dan kemitraan masyarakat sebagai mitigasi konflik yang justru mengurangi biaya operasional jangka panjang.
+    </p>
+  </div>
+</section>
+
+<!-- ================= CARBON VALUE CHAIN ================= -->
+<section id="rantai-karbon">
+  <div class="section-header reveal">
+    <span class="new-badge">Parameter Baru — UAS</span>
+    <div class="section-tag">10 / Rantai Nilai Karbon</div>
+    <h2>Rantai Nilai Aset Karbon: Menjamin Integritas Perdagangan</h2>
+    <p>Lima pilar pada arsitektur dasar membentuk fondasi data. Pada lapisan UAS ini, data tersebut dialirkan menjadi <strong>aset karbon yang dapat diperdagangkan</strong> — dengan setiap tahap dikunci oleh safeguard hukum yang sama dari Bab 7 (PADIATAPA).</p>
+  </div>
+
+  <div class="chain-modern reveal">
+    <div class="chain-step-modern">
+      <div class="step-icon">01</div>
+      <h3>Biomassa Fisik (Pohon)</h3>
+      <p>Data fisik — Species ID, DBH, Volume, dan Biomassa — diekstraksi langsung dari Database Isi Ruang (Pilar 2, UTS). Setiap pohon adalah potensi stok karbon yang terukur.</p>
+    </div>
+    <div class="chain-step-modern">
+      <div class="step-icon">02</div>
+      <h3>Konversi Digital</h3>
+      <p>Pengelada menyinkronkan data lapangan; model AI dan allometrik mengonversi biomassa menjadi estimasi potensi stok karbon dengan akurasi tinggi.</p>
+    </div>
+    <div class="chain-step-modern safeguard">
+      <div class="step-icon">03</div>
+      <h3>Perisai Hukum (Safeguard)</h3>
+      <p>PADIATAPA mengunci aset karbon ini secara hukum — replikasi langsung dari siklus safeguard sosial UTS. Tanpa ini, karbon tidak memiliki legitimasi kepemilikan.</p>
+    </div>
+    <div class="chain-step-modern">
+      <div class="step-icon">04</div>
+      <h3>Sertifikasi & Perdagangan</h3>
+      <p>Satelit memverifikasi real-time bahwa area karbon utuh sesuai RPKH. Aset kemudian masuk ke registry karbon nasional (SRN) untuk perdagangan domestik maupun internasional.</p>
+    </div>
+  </div>
+
+  <div class="chain-quote-modern reveal">
+    "Tanpa <span>Safeguard</span>, menghitung karbon hanyalah menghitung pohon sebelum mereka dicuri."
+  </div>
+</section>
+
+<!-- ================= MULTI-USAHA ================= -->
+<section id="multiusaha">
+  <div class="section-header reveal">
+    <span class="new-badge">Output Baru — UAS</span>
+    <div class="section-tag">11 / Multi-Usaha Kehutanan</div>
+    <h2>Multi-Usaha Kehutanan: Harmonisasi Ekonomi dan Daya Dukung</h2>
+    <p>Paradigma baru memungkinkan eksploitasi paralel berbagai potensi ekosistem — selama seluruhnya tercatat dalam RPKH dan diawasi sistem digital yang sama dengan Bab 8 (Mata di Langit). Pendekatan ini sejalan dengan reposisi peran masyarakat dalam pengelolaan hutan produksi melalui skema Kesatuan Pengelolaan Hutan (KPH).</p>
+  </div>
+
+  <div class="layers-modern reveal">
+    <div class="stack-modern">
+      <div class="stack-layer-modern"><span class="l-name">Potensi Karbon (CO₂)</span><span class="l-tag">aset tak tebang</span></div>
+      <div class="stack-layer-modern"><span class="l-name">Hasil Hutan Kayu (Timber)</span><span class="l-tag">disiplin RIL</span></div>
+      <div class="stack-layer-modern"><span class="l-name">HHBK & Agroforestri</span><span class="l-tag">madu / getah</span></div>
+      <div class="stack-layer-modern"><span class="l-name">Jasa Lingkungan</span><span class="l-tag">ekowisata HCV</span></div>
+      <div class="stack-layer-modern"><span class="l-name">Kemitraan Masyarakat</span><span class="l-tag">mitigasi konflik</span></div>
+    </div>
+    <div class="usaha-list-modern">
+      <div class="usaha-item-modern">
+        <h4>Potensi Karbon (CO₂)</h4>
+        <p>Perdagangan kredit karbon dan restorasi ekosistem sebagai aset yang justru bernilai tanpa ditebang. Satu hektar hutan primer tropika dapat menyimpan 150–400 ton karbon per hektar.</p>
+      </div>
+      <div class="usaha-item-modern green">
+        <h4>Hasil Hutan Kayu (Timber)</h4>
+        <p>Pemanenan terukur (rotasi/non-rotasi) dengan disiplin RIL yang sama dengan standar eksekusi UTS Bab 6. Menjadi sumber pendapatan jangka menengah dengan nilai tambah SVLK.</p>
+      </div>
+      <div class="usaha-item-modern brass">
+        <h4>HHBK & Agroforestri</h4>
+        <p>Pemanfaatan madu, getah, damar, rotan, dan tanaman bawah tegakan bersama masyarakat sekitar. Pendapatan berkala tanpa mengganggu tegakan utama.</p>
+      </div>
+      <div class="usaha-item-modern">
+        <h4>Jasa Lingkungan</h4>
+        <p>Ekowisata di area HCV dan perlindungan tata air/aliran sungai sebagai nilai non-ekstraktif. Skema PES (Payment for Ecosystem Services) semakin mengglobal.</p>
+      </div>
+      <div class="usaha-item-modern danger">
+        <h4>Kemitraan Masyarakat</h4>
+        <p>Hutan kemasyarakatan (HKM) sebagai mitigasi konflik operasional — perluasan langsung dari mekanisme PADIATAPA yang justru menurunkan biaya keamanan dan litigasi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KPI DASHBOARD ================= -->
+<section id="kpi">
+  <div class="section-header reveal">
+    <span class="new-badge">Indikator Baru — UAS</span>
+    <div class="section-tag">12 / Indikator Kinerja</div>
+    <h2>Indikator Kinerja Kepatuhan Lanjutan</h2>
+    <p>Sebagai parameter tambahan dari arsitektur dasar, performa sistem multi-usaha kini diukur melalui empat indikator kunci yang merepresentasikan integrasi lima pilar UTS dengan rantai nilai karbon.</p>
+  </div>
+
+  <div class="kpi-grid-modern reveal">
+    <div class="kpi-card-modern">
+      <div class="kpi-val">100<span>%</span></div>
+      <div class="kpi-label">Sinkronisasi Data Pohon ke RPH</div>
+      <div class="kpi-bar-modern"><i style="width:100%;background:linear-gradient(90deg,var(--deep-teal),var(--ocean));"></i></div>
+    </div>
+    <div class="kpi-card-modern">
+      <div class="kpi-val">0<span> deviasi</span></div>
+      <div class="kpi-label">Pelanggaran Batas Petak (Toleransi Nol)</div>
+      <div class="kpi-bar-modern"><i style="width:2%;background:var(--sunset);"></i></div>
+    </div>
+    <div class="kpi-card-modern">
+      <div class="kpi-val">5<span> lapis</span></div>
+      <div class="kpi-label">Lapisan Usaha dalam 1 RPKH</div>
+      <div class="kpi-bar-modern"><i style="width:90%;background:linear-gradient(90deg,var(--ocean),var(--river));"></i></div>
+    </div>
+    <div class="kpi-card-modern">
+      <div class="kpi-val">24/7</div>
+      <div class="kpi-label">Pengawasan Satelit & Drone Aktif</div>
+      <div class="kpi-bar-modern"><i style="width:100%;background:linear-gradient(90deg,var(--terracotta),var(--gold));"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RISK MATRIX ================= -->
+<section id="risiko">
+  <div class="section-header reveal">
+    <span class="new-badge">Analisis Baru — UAS</span>
+    <div class="section-tag">13 / Matriks Risiko</div>
+    <h2>Matriks Risiko Kepatuhan Multi-Usaha</h2>
+    <p>Memetakan titik rawan kegagalan pada arsitektur yang telah diperluas, dengan kontrol mitigasi yang merujuk langsung pada pilar dan mekanisme dari arsitektur dasar (UTS).</p>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table class="risk-table-modern">
+      <thead>
+        <tr><th>Titik Risiko</th><th>Tingkat</th><th>Dampak</th><th>Kontrol Mitigasi (rujukan UTS)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Deviasi koordinat petak</strong> saat ekstraksi kayu</td>
+          <td class="risk-level high">Tinggi</td>
+          <td>Pelanggaran hukum berat, status kayu ilegal (SVLK), pencabutan sertifikasi EUDR</td>
+          <td>Kepatuhan Spasial Mutlak + GPS High-Precision (Bab 5–6)</td>
+        </tr>
+        <tr>
+          <td><strong>Klaim karbon</strong> tanpa verifikasi PADIATAPA</td>
+          <td class="risk-level high">Tinggi</td>
+          <td>Sengketa lahan, pencabutan sertifikasi karbon, blacklist registry SRN</td>
+          <td>Safeguard Sosial / PADIATAPA (Bab 7)</td>
+        </tr>
+        <tr>
+          <td><strong>Tumpang tindih</strong> HHBK & Agroforestri dengan area produksi kayu</td>
+          <td class="risk-level med">Menengah</td>
+          <td>Konflik pemanfaatan lahan antar usaha, penurunan produktivitas</td>
+          <td>Penataan Ruang & Peta Blok (Pilar 1)</td>
+        </tr>
+        <tr>
+          <td><strong>Keterlambatan sinkronisasi</strong> data tablet Pengelada</td>
+          <td class="risk-level med">Menengah</td>
+          <td>Data RPH tidak real-time, blind spot pengawasan, keterlambatan pelaporan</td>
+          <td>Mobile Tablet & Sistem Informasi Pusat (Bab 5, 8)</td>
+        </tr>
+        <tr>
+          <td><strong>Ekowisata HCV</strong> mengganggu fungsi perlindungan tata air</td>
+          <td class="risk-level low">Rendah</td>
+          <td>Degradasi ringan jasa lingkungan, penurunan kualitas air minum downstream</td>
+          <td>Diferensiasi Area Produksi vs Kawasan Lindung (Bab 4)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= STUDI KASUS UAS ================= -->
+<section id="kasus">
+  <div class="section-header reveal">
+    <div class="section-tag">Studi Kasus</div>
+    <h2>Kasus Implementasi: KPHL Kapuas Hulu & Skema Multi-Usaha</h2>
+    <p>Studi kasus nyata yang mengilustrasikan bagaimana arsitektur multi-usaha dan rantai karbon diuji dalam skala landscape nyata dengan kompleksitas ekologis dan sosial tinggi.</p>
+  </div>
+
+  <div class="case-uas reveal">
+    <div class="case-uas-header">
+      <div class="case-badge-uas">Studi Kasus</div>
+      <div>
+        <h3>Integrasi Karbon-Kayu-HHBK di Kalimantan Barat</h3>
+        <div class="subtitle">KPHL Kapuas Hulu seluas 241.000 hektar dengan 8 desa adat di dalam dan di sekitar konsesi</div>
+      </div>
+    </div>
+    <div class="case-grid-uas">
+      <div class="case-problem-uas">
+        <h4>⚠️ Tantangan Multi-Dimensi</h4>
+        <ul>
+          <li>Overlap klaim karbon dari proyek REDD+ dengan izin HHBK masyarakat di zona penyangga</li>
+          <li>Belum ada sistem akuntansi karbon yang terintegrasi dengan data pohon RPH tahunan</li>
+          <li>Ekowisata air terjun HCV mengalami konflik dengan kebutuhan konservasi tata air</li>
+          <li>Biaya keamanan konsesi tinggi akibat belum formalisasi kemitraan dengan 3 desa adat</li>
+        </ul>
+      </div>
+      <div class="case-solution-uas">
+        <h4>✓ Intervensi Arsitektur UAS</h4>
+        <ul>
+          <li>Penyusunan peta zonasi multi-usaha yang memisahkan core carbon zone, buffer HHBK, dan production ring</li>
+          <li>Implementasi SRN (Sistem Registry Nasional) karbon dengan data pohon yang tersinkron RPH</li>
+          <li>Penandatanganan PADIATAPA terstruktur dengan 8 desa, mengurangi biaya keamanan 40%</li>
+          <li>Pengawangan satelit + drone quaterly untuk memastikan tidak ada deviasi antar zona usaha</li>
+          <li>Hasil: sertifikasi karbon pertama terverifikasi VCS pada 2023, pendapatan HHBK naik 65%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFERENCES ================= -->
+<section id="referensi">
+  <div class="section-header reveal">
+    <div class="section-tag">Referensi</div>
+    <h2>Referensi Tambahan</h2>
+  </div>
+
+  <div class="refs-modern reveal">
+    <div class="ref-card">
+      <h4>ForestDigest — Paradigma Baru Mengelola Hutan Produksi (2022)</h4>
+      <p>Reposisi masyarakat dalam pengelolaan hutan produksi sebagai konsep perubahan paling signifikan dalam paradigma baru kehutanan.</p>
+      <a class="ref-link" href="https://www.forestdigest.com/?utm_source" target="_blank">🔗 Akses ForestDigest</a>
+    </div>
+    <div class="ref-card">
+      <h4>Peraturan Presiden No. 98 Tahun 2021</h4>
+      <p>Penyelenggaraan Nilai Ekonomi Karbon untuk mencapai target NDC dan pengendalian emisi GRK.</p>
+      <a class="ref-link" href="https://peraturan.bpk.go.id/Details/184346/perpres-no-98-tahun-2021?utm_source" target="_blank">🔗 Akses JDIH BPK</a>
+    </div>
+    <div class="ref-card">
+      <h4>Verified Carbon Standard (VCS) Program — Verra</h4>
+      <p>Standar internasional untuk verifikasi proyek karbon hutan (REDD+, ARR) yang diakui dalam pasar karbon global.</p>
+      <a class="ref-link" href="https://verra.org/programs/verified-carbon-standard/?utm_source" target="_blank">🔗 Akses Verra VCS</a>
+    </div>
+</section>
+
+<!-- ================= FINAL SYNTHESIS ================= -->
+<section id="sintesis">
+  <div class="synthesis-modern reveal">
+    <div class="synthesis-content">
+      <div class="section-tag" style="color: var(--sand); justify-content: center;">14 / Sintesis Akhir</div>
+      <h2>Sintesis Akhir: Dari Kepatuhan ke Nilai Berlapis</h2>
+      <p>Arsitektur dasar (UTS) memastikan setiap pohon dan setiap petak patuh pada hukum. Ekspansi UAS ini membuktikan bahwa kepatuhan bukan beban biaya — melainkan fondasi yang memungkinkan satu hektare hutan menghasilkan nilai dari karbon, kayu, hasil non-kayu, jasa lingkungan, dan kemitraan masyarakat secara bersamaan.</p>
+      <div class="axiom-modern">
+        <div><span>RPH</span> adalah Hukum di lapangan.</div>
+        <div><span>Pengelola</span> adalah Eksekutornya.</div>
+        <div><span>Safeguard</span> adalah Jaminannya.</div>
+        <div><span>Teknologi</span> adalah Pengawasnya.</div>
+        <div><span>Multi-Usaha</span> adalah Nilai Tambahnya.</div>
+      </div>
+      <div class="uas-pills">
+        <span class="pill">+ Rantai Nilai Karbon</span>
+        <span class="pill">+ 5 Lapis Multi-Usaha</span>
+        <span class="pill">+ Dashboard Indikator</span>
+        <span class="pill">+ Matriks Risiko</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="id-block">
+    <strong>Ahmad Syauqi Fata — NIM 2510611110042 — Kelas B1</strong>
+    Manajemen Hutan Tropika Basah · Tugas UAS — Pengembangan Arsitektur Manajerial-Kepatuhan Pengelolaan Hutan Lestari
+  </div>
+  
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.navbar nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
